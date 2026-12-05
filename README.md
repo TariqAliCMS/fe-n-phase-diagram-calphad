@@ -132,7 +132,7 @@ reactions are solved directly: equal μ_Fe, μ_N and μ_C in all phases, with te
 unknown.
 
 <p align="center"><img src="figures/fe_n_c_gibbs_fixed_carbon.png" width="100%"></p>
-<p align="center"><em>Gibbs energies of the four Fe–N–C phases at 853 K, measured from the tangent plane of the α + γ′ + ε equilibrium, at the carbon contents of the three corners of that three-phase triangle. In each panel one phase touches zero (●): ferrite at 0.34 at.% N, γ′ at 18.39 at.% N and ε at 15.13 at.% N.</em></p>
+<p align="center"><em>Gibbs energies of the four Fe–N–C phases at 853 K, measured from the tangent plane of the α + γ′ + ε equilibrium, at the carbon contents of the three corners of that three-phase triangle. In each panel the bold phase touches the plane (○) and is stable: ferrite at 0.34 at.% N, γ′ at 18.39 at.% N and ε at 15.13 at.% N. Every other phase lies above it.</em></p>
 
 | reaction | this code | Göhring *et al.* (2016) | experiment |
 |---|---|---|---|
