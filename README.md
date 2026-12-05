@@ -1,7 +1,7 @@
-# Fe–N Phase Diagram from Scratch (CALPHAD)
+# Fe–N and Fe–N–C Phase Diagrams from Scratch (CALPHAD)
 
 ![method](https://img.shields.io/badge/method-CALPHAD-blue)
-![validated](https://img.shields.io/badge/invariant%20reactions-within%200.5%20K-success)
+![validated](https://img.shields.io/badge/6%20invariant%20reactions-within%200.5%20K-success)
 ![python](https://img.shields.io/badge/code-Python-orange)
 
 Nitriding hardens steel by diffusing nitrogen into iron. Which phases form at the surface
@@ -11,7 +11,9 @@ software: Gibbs energy models for each phase, chemical potentials, common
 tangents and a convex-hull search for the stable phases.
 
 The model reproduces the three invariant reactions of the published assessment to within
-**0.5 K** and **0.06 at.% N**.
+**0.5 K** and **0.06 at.% N**. It is then extended to the ternary **Fe–N–C** system used in
+nitrocarburising, where it reproduces the three four-phase reactions to within **0.5 K** and
+computes isothermal sections at 853 and 893 K.
 
 <p align="center"><img src="figures/fe_n_phase_diagram.png" width="95%"></p>
 <p align="center"><em>Metastable Fe–N phase diagram (N₂ gas suppressed, as in nitriding). Left: the nitrogen-poor corner, magnified. Diamonds: experimental invariant points.</em></p>
@@ -108,31 +110,75 @@ Austenite is metastable at this temperature.
   This is why nitrides form at the surface so readily.
 - γ′-Fe₄N is nearly a line compound, 0.2–0.7 at.% wide, just below its ideal 20 at.%.
 
+## Fe–N–C: nitrocarburising
+
+In nitrocarburising, carbon is added together with nitrogen. Carbon shares the interstitial
+sublattice with nitrogen, so every phase becomes (Fe)ₐ(N,C,Va)꜀, and cementite θ-Fe₃C,
+(Fe)₃(C,Va)₁, enters. The Gibbs energy gains carbon end-members and C–N, C–Va and N–Va
+interaction terms. The chemical potentials follow from the analytical derivatives of G with
+respect to the site fractions:
+
+```math
+\Large \mu_{\mathrm{N}} = \frac{1}{c}\frac{\partial G}{\partial y_{\mathrm{N}}}, \qquad
+\mu_{\mathrm{C}} = \frac{1}{c}\frac{\partial G}{\partial y_{\mathrm{C}}}, \qquad
+\mu_{\mathrm{Fe}} = \frac{1}{a}\Big(G - y_{\mathrm{N}}\frac{\partial G}{\partial y_{\mathrm{N}}} - y_{\mathrm{C}}\frac{\partial G}{\partial y_{\mathrm{C}}}\Big)
+```
+
+Here the derivatives are taken with the vacancy fraction fixed by
+$y_{\mathrm{Va}} = 1 - y_{\mathrm{N}} - y_{\mathrm{C}}$. The stable phases follow from the
+lower convex hull of all Gibbs energy surfaces over the (x_N, x_C) plane. Four-phase invariant
+reactions are solved directly: equal μ_Fe, μ_N and μ_C in all phases, with temperature as an
+unknown.
+
+<p align="center"><img src="figures/fe_n_c_isothermal_sections.png" width="100%"></p>
+<p align="center"><em>Isothermal sections of Fe–N–C. Grey: three-phase triangles; thin lines: tie-lines in two-phase regions; coloured: single-phase regions. N₂ gas and graphite are suppressed, as in the published assessment.</em></p>
+
+| reaction | this code | Göhring *et al.* (2016) | experiment |
+|---|---|---|---|
+| U1: γ + θ ⇌ α + ε | **872.6 K** | 873 K | 868–873 K |
+| E1: γ ⇌ α + γ′ + ε | **856.8 K** | 857 K | 853–863 K |
+| U2: α + ε ⇌ γ′ + θ | **839.5 K** | 839 K | 842 ± 2 K |
+
+- All three four-phase reactions agree with the published model to within 0.5 K. They
+  converge with residuals below 10⁻¹⁰ J/mol.
+- U1 and E1 fall inside the experimental ranges; U2 is 2.5 K below the measured value, the
+  same as in the published model.
+- At 853 K (580 °C) the ε carbonitride is stable over a wide range of nitrogen and carbon.
+  This is why nitrocarburising gives thick ε compound layers. At low carbon, ferrite, γ′ and ε
+  coexist (α + γ′ + ε); at higher carbon, ε coexists with ferrite and cementite (α + ε + θ).
+- At 893 K (620 °C) austenite appears between ferrite and ε, as in the binary above the
+  865 K eutectoid.
+
 ## Run
 
 ```bash
 pip install -r requirements.txt
 python scripts/make_figures.py
+python scripts/make_ternary_figures.py
 ```
 
-This takes a few seconds. It prints the invariant reactions and writes the figures to
-`figures/` and the tables to `results/`.
+The binary diagram takes a few seconds and the ternary sections about a minute. Both scripts
+print their invariant reactions and write the figures to `figures/` and the tables to
+`results/`.
 
 ## Files
 
 | path | contents |
 |---|---|
-| `src/fe_n.py` | Gibbs energy models, chemical potentials, two- and three-phase equilibria, convex hull |
-| `scripts/make_figures.py` | phase diagram, Gibbs energy curves and tables |
+| `src/fe_n.py` | Fe–N: Gibbs energy models, chemical potentials, two- and three-phase equilibria, convex hull |
+| `src/fe_n_c.py` | Fe–N–C: ternary sublattice models, analytical chemical potentials, 3D convex hull, four-phase equilibria |
+| `scripts/make_figures.py` | Fe–N phase diagram, Gibbs energy curves and tables |
+| `scripts/make_ternary_figures.py` | Fe–N–C isothermal sections and ternary invariant reactions |
 | `results/phase_boundaries.csv` | every phase boundary from 600 to 1200 K in 2 K steps |
-| `results/invariant_reactions.csv` | invariant reactions compared with the assessment and experiment |
+| `results/invariant_reactions.csv` | Fe–N invariant reactions compared with the assessment and experiment |
+| `results/ternary_invariant_reactions.csv` | Fe–N–C four-phase reactions with phase compositions |
 
 ## Reference
 
 H. Göhring, O. Fabrichnaya, A. Leineweber, E. J. Mittemeijer, *Thermodynamics of the Fe-N and
 Fe-N-C systems: the Fe-N and Fe-N-C phase diagrams revisited*, Metallurgical and Materials
 Transactions A **47** (2016) 6173, doi:10.1007/s11661-016-3731-0. The experimental values are those compiled in its
-Table III.
+Tables III and IV.
 
 ## Author
 
