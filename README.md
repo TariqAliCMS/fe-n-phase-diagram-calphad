@@ -13,7 +13,7 @@ tangents and a convex-hull search for the stable phases.
 The model reproduces the three invariant reactions of the published assessment to within
 **0.5 K** and **0.06 at.% N**. It is then extended to the ternary **Fe–N–C** system used in
 nitrocarburising, where it reproduces the three four-phase reactions to within **0.5 K** and
-shows the Gibbs energy surfaces that decide which phases form.
+shows the Gibbs energies that decide which phases form.
 
 <p align="center"><img src="figures/fe_n_phase_diagram.png" width="95%"></p>
 <p align="center"><em>Metastable Fe–N phase diagram (N₂ gas suppressed, as in nitriding). Left: the nitrogen-poor corner, magnified. Diamonds: experimental invariant points.</em></p>
@@ -131,11 +131,8 @@ common tangent plane are in equilibrium. Four-phase invariant
 reactions are solved directly: equal μ_Fe, μ_N and μ_C in all phases, with temperature as an
 unknown.
 
-<p align="center"><img src="figures/fe_n_c_gibbs_surfaces.gif" width="62%"></p>
-<p align="center"><em>Gibbs energy surfaces of the four Fe–N–C phases at 853 K, measured from the tangent plane of the α + γ′ + ε equilibrium. The stable phases touch the plane at the corners of the black three-phase triangle; every other composition lies above it.</em></p>
-
 <p align="center"><img src="figures/fe_n_c_gibbs_fixed_carbon.png" width="100%"></p>
-<p align="center"><em>Sections through the surfaces at the carbon contents of the three triangle corners. In each panel one phase touches zero (●): ferrite at 0.34 at.% N, γ′ at 18.39 at.% N and ε at 15.13 at.% N.</em></p>
+<p align="center"><em>Gibbs energies of the four Fe–N–C phases at 853 K, measured from the tangent plane of the α + γ′ + ε equilibrium, at the carbon contents of the three corners of that three-phase triangle. In each panel one phase touches zero (●): ferrite at 0.34 at.% N, γ′ at 18.39 at.% N and ε at 15.13 at.% N.</em></p>
 
 | reaction | this code | Göhring *et al.* (2016) | experiment |
 |---|---|---|---|
@@ -163,7 +160,7 @@ python scripts/make_free_energy_figures.py
 ```
 
 The binary diagram takes a few seconds, the ternary invariants about a minute and the
-free-energy figures about two minutes. Both scripts
+free-energy figure a few seconds. Both scripts
 print their invariant reactions and write the figures to `figures/` and the tables to
 `results/`.
 
@@ -175,7 +172,7 @@ print their invariant reactions and write the figures to `figures/` and the tabl
 | `src/fe_n_c.py` | Fe–N–C: ternary sublattice models, analytical chemical potentials, 3D convex hull, four-phase equilibria |
 | `scripts/make_figures.py` | Fe–N phase diagram, Gibbs energy curves and tables |
 | `scripts/make_ternary_figures.py` | Fe–N–C four-phase invariant reactions |
-| `scripts/make_free_energy_figures.py` | Fe–N–C Gibbs energy surfaces (PNG and rotating GIF) and sections at fixed carbon |
+| `scripts/make_free_energy_figures.py` | Fe–N–C Gibbs energies at fixed carbon, measured from the α + γ′ + ε tangent plane |
 | `results/phase_boundaries.csv` | every phase boundary from 600 to 1200 K in 2 K steps |
 | `results/invariant_reactions.csv` | Fe–N invariant reactions compared with the assessment and experiment |
 | `results/ternary_invariant_reactions.csv` | Fe–N–C four-phase reactions with phase compositions |
