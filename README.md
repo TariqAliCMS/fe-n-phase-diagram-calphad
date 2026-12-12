@@ -186,5 +186,5 @@ Tables III and IV.
 
 ## Author
 
-Tariq Ali, Computational Materials Science Lab, School of Materials Science and Engineering,
+Tariq Ali, School of Materials Science and Engineering,
 Kookmin University, Seoul.
